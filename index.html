@@ -4,415 +4,458 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohamed Tauseef V.A. — Epicor ERP Technical Consultant</title>
-<meta name="description" content="Mohamed Tauseef Vellore Ahmed — Epicor ERP Technical Consultant, 8+ years across the GCC region.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy-deep:#0a1628;
-    --navy:#0d2138;
-    --navy-panel:#122a45;
-    --line:#22405f;
-    --blue:#3b82f6;
-    --blue-bright:#60a5fa;
-    --text:#e8edf5;
-    --muted:#8fa3bf;
-    --mono:'IBM Plex Mono', monospace;
-    --sans:'IBM Plex Sans', sans-serif;
+    --navy-950:#060B18;
+    --navy-900:#0A1730;
+    --navy-850:#0E1D3A;
+    --navy-800:#122242;
+    --blue-accent:#3B82F6;
+    --blue-bright:#60A5FA;
+    --cyan-data:#22D3EE;
+    --text-primary:#E7EDF7;
+    --text-muted:#8B9DC3;
+    --line: rgba(139,157,195,0.16);
+    --line-strong: rgba(139,157,195,0.32);
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--navy-deep);
-    color:var(--text);
-    font-family:var(--sans);
+    background:var(--navy-950);
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
     line-height:1.6;
-    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  a{color:var(--blue-bright); text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  ::selection{background:var(--blue); color:#fff;}
+  ::selection{background:var(--blue-accent);color:var(--navy-950);}
+  a{color:inherit;text-decoration:none;}
 
-  .wrap{max-width:920px; margin:0 auto; padding:0 28px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  /* Background grid texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+    pointer-events:none;
+    z-index:0;
+    opacity:0.5;
+  }
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+
+  /* Report-header signature element */
+  .rpt-header{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:28px;
+  }
+  .rpt-header .code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.08em;
+    color:var(--cyan-data);
+    border:1px solid rgba(34,211,238,0.35);
+    background:rgba(34,211,238,0.06);
+    padding:4px 10px;border-radius:3px;
+    white-space:nowrap;
+  }
+  .rpt-header .rule{flex:1;height:1px;background:var(--line-strong);}
+  .rpt-header h2{
+    font-size:26px;font-weight:600;letter-spacing:-0.01em;
+  }
 
   /* NAV */
   nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,22,40,0.92);
-    backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(6,11,24,0.72);
     border-bottom:1px solid var(--line);
   }
-  nav .wrap{display:flex; justify-content:space-between; align-items:center; height:60px;}
-  .brand{font-family:var(--mono); font-size:14px; color:var(--blue-bright); letter-spacing:0.5px;}
-  .navlinks{display:flex; gap:24px; font-family:var(--mono); font-size:13px;}
-  .navlinks a{color:var(--muted);}
-  .navlinks a:hover{color:var(--blue-bright); text-decoration:none;}
-
-  /* HERO / CONSOLE */
-  header.hero{padding:64px 0 40px;}
-  .console{
-    background:var(--navy-panel);
-    border:1px solid var(--line);
-    border-radius:8px;
-    overflow:hidden;
-    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--cyan-data);}
+  .brand span{color:var(--text-muted);}
+  .nav-links{display:flex;gap:28px;font-size:13px;color:var(--text-muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--blue-bright);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    border:1px solid var(--line-strong);padding:7px 14px;border-radius:3px;
+    color:var(--text-primary);transition:.2s;
   }
-  .console-bar{
-    display:flex; align-items:center; gap:8px;
-    padding:10px 14px;
-    background:#0c1f36;
-    border-bottom:1px solid var(--line);
-  }
-  .dot{width:10px; height:10px; border-radius:50%;}
-  .dot.r{background:#f56565;} .dot.y{background:#ecc94b;} .dot.g{background:#48bb78;}
-  .console-title{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--muted);}
-  .console-body{padding:22px 20px; font-family:var(--mono); font-size:14px;}
-  .console-body .kw{color:var(--blue-bright);}
-  .console-body .str{color:#a3e635;}
-  .console-body .cmt{color:var(--muted);}
-  #typed{white-space:pre-wrap;}
-  .cursor{display:inline-block; width:8px; background:var(--blue-bright); animation:blink 1s step-end infinite;}
-  @keyframes blink{50%{opacity:0;}}
+  .nav-cta:hover{border-color:var(--cyan-data);color:var(--cyan-data);}
 
-  .result-row{
-    display:none;
-    border-top:1px dashed var(--line);
-    margin-top:16px; padding-top:16px;
-  }
-  .result-row.show{display:block; animation:fadein 0.6s ease;}
-  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
-  .name{font-family:var(--sans); font-weight:700; font-size:clamp(28px, 5vw, 40px); color:#fff; margin-bottom:4px;}
-  .role{font-family:var(--mono); color:var(--blue-bright); font-size:15px; margin-bottom:10px;}
-  .tagline{color:var(--muted); font-size:15px; max-width:60ch;}
-
-  .hero-cta{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
-  .btn{
-    font-family:var(--mono); font-size:13px; padding:10px 18px;
-    border-radius:6px; border:1px solid var(--blue);
-    color:var(--blue-bright); transition:all .15s ease;
-  }
-  .btn:hover{background:var(--blue); color:#fff; text-decoration:none;}
-  .btn.solid{background:var(--blue); color:#fff;}
-  .btn.solid:hover{background:var(--blue-bright); border-color:var(--blue-bright);}
-
-  /* SECTIONS */
-  section{padding:56px 0; border-top:1px solid var(--line);}
+  /* HERO */
+  header.hero{padding:90px 0 70px;position:relative;}
   .eyebrow{
-    font-family:var(--mono); font-size:12px; letter-spacing:1px;
-    color:var(--blue-bright); text-transform:uppercase; margin-bottom:6px;
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;
+    color:var(--cyan-data);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
   }
-  .eyebrow .kw{color:var(--blue-bright);} 
-  h2.title{font-size:22px; color:#fff; margin-bottom:26px; font-weight:600;}
+  .eyebrow::before{content:"";width:8px;height:8px;background:var(--cyan-data);border-radius:50%;
+    box-shadow:0 0 12px var(--cyan-data);}
+  h1.name{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(38px,6vw,64px);
+    font-weight:700;letter-spacing:-0.02em;line-height:1.04;
+    margin-bottom:16px;
+  }
+  h1.name .accent{color:var(--blue-bright);}
+  .role-line{
+    font-size:clamp(16px,2.2vw,20px);color:var(--text-muted);
+    max-width:640px;margin-bottom:34px;
+  }
+  .hero-stats{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:34px;}
+  .stat{flex:1;min-width:150px;padding:18px 22px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--cyan-data);}
+  .stat .lbl{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--blue-accent);color:#fff;font-weight:600;font-size:14px;
+    padding:12px 22px;border-radius:4px;transition:.2s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary:hover{background:var(--blue-bright);}
+  .btn-secondary{
+    border:1px solid var(--line-strong);font-size:14px;font-weight:500;
+    padding:12px 22px;border-radius:4px;color:var(--text-primary);transition:.2s;
+  }
+  .btn-secondary:hover{border-color:var(--cyan-data);color:var(--cyan-data);}
 
-  /* ABOUT */
-  .about-grid{display:grid; grid-template-columns:1fr; gap:18px;}
-  .about-text{color:var(--muted); font-size:15px; max-width:70ch;}
-  .stat-row{display:flex; gap:34px; margin-top:22px; flex-wrap:wrap;}
-  .stat b{display:block; font-size:26px; color:#fff; font-family:var(--mono);}
-  .stat span{font-size:12px; color:var(--muted);}
+  /* Country coverage strip */
+  .coverage{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;}
+  .flag-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;
+    border:1px solid var(--line);padding:6px 12px;border-radius:20px;color:var(--text-muted);
+  }
 
-  /* SCHEMA / SKILLS TABLE */
-  .schema{
-    background:var(--navy-panel);
-    border:1px solid var(--line);
-    border-radius:8px;
-    overflow:hidden;
-  }
-  .schema-head, .schema-row{
-    display:grid; grid-template-columns: 180px 1fr;
-    padding:12px 18px;
-    font-size:13px;
-  }
-  .schema-head{
-    font-family:var(--mono); color:var(--muted);
-    background:#0c1f36; border-bottom:1px solid var(--line);
-    font-size:11px; letter-spacing:1px; text-transform:uppercase;
-  }
-  .schema-row{border-bottom:1px solid var(--line);}
-  .schema-row:last-child{border-bottom:none;}
-  .schema-row .col-name{font-family:var(--mono); color:var(--blue-bright); font-weight:500;}
-  .schema-row .col-val{color:var(--text);}
-  .pill{
-    display:inline-block; padding:3px 9px; margin:2px 4px 2px 0;
-    background:#0c1f36; border:1px solid var(--line); border-radius:4px;
-    font-family:var(--mono); font-size:12px; color:var(--muted);
-  }
+  section{padding:64px 0;border-top:1px solid var(--line);}
+
+  /* SUMMARY */
+  .summary-text{font-size:16px;color:var(--text-muted);max-width:760px;}
+  .summary-text strong{color:var(--text-primary);font-weight:600;}
 
   /* EXPERIENCE TIMELINE */
-  .job{margin-bottom:34px; padding-left:22px; border-left:2px solid var(--line); position:relative;}
+  .timeline{position:relative;}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;
+    background:linear-gradient(var(--blue-accent), var(--line) 90%);
+  }
+  .job{position:relative;padding-left:38px;margin-bottom:44px;}
+  .job:last-child{margin-bottom:0;}
   .job::before{
-    content:''; position:absolute; left:-7px; top:4px;
-    width:12px; height:12px; border-radius:50%;
-    background:var(--navy-deep); border:2px solid var(--blue-bright);
+    content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;
+    border-radius:50%;background:var(--navy-950);border:2px solid var(--blue-accent);
   }
-  .job-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:baseline;}
-  .job-title{font-weight:600; color:#fff; font-size:16px;}
-  .job-date{font-family:var(--mono); font-size:12px; color:var(--muted);}
-  .job-org{color:var(--blue-bright); font-size:13px; margin-bottom:8px; font-family:var(--mono);}
-  .job ul{margin-left:18px; color:var(--muted); font-size:14px;}
-  .job li{margin-bottom:4px;}
-
-  /* CERTS */
-  .cert-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:14px;}
-  .cert-card{
-    background:var(--navy-panel); border:1px solid var(--line); border-radius:8px;
-    padding:16px 18px;
+  .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .job-title{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;}
+  .job-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan-data);white-space:nowrap;}
+  .job-org{font-size:14px;color:var(--text-muted);margin-bottom:14px;}
+  .job-org .loc-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-bright);
+    border:1px solid rgba(59,130,246,0.35);padding:2px 8px;border-radius:3px;margin-left:8px;
   }
-  .cert-card .c-title{font-weight:600; color:#fff; font-size:14px; margin-bottom:4px;}
-  .cert-card .c-sub{font-family:var(--mono); font-size:12px; color:var(--muted);}
-
-  /* CONTACT */
-  .contact-card{
-    background:var(--navy-panel); border:1px solid var(--line); border-radius:8px;
-    padding:26px; display:flex; flex-wrap:wrap; gap:22px; justify-content:space-between; align-items:center;
+  .job ul{list-style:none;}
+  .job li{
+    position:relative;padding-left:18px;margin-bottom:8px;font-size:14.5px;color:var(--text-muted);
   }
-  .contact-links{display:flex; gap:16px; flex-wrap:wrap; font-family:var(--mono); font-size:13px;}
+  .job li::before{content:"▸";position:absolute;left:0;color:var(--blue-accent);}
 
-  footer{padding:30px 0 50px; text-align:center; color:var(--muted); font-family:var(--mono); font-size:12px;}
-
-  @media (max-width:640px){
-    .schema-head, .schema-row{grid-template-columns:130px 1fr; font-size:12px;}
-    .navlinks{gap:14px;}
+  /* SKILLS MODULE GRID */
+  .modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .module{
+    border:1px solid var(--line);border-radius:6px;padding:22px;
+    background:linear-gradient(180deg, rgba(59,130,246,0.04), transparent 60%);
+    transition:.25s;
   }
+  .module:hover{border-color:var(--line-strong);transform:translateY(-2px);}
+  .module .mod-id{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan-data);margin-bottom:10px;letter-spacing:0.06em;}
+  .module h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin-bottom:12px;}
+  .module .tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .module .tags span{
+    font-size:12px;color:var(--text-muted);border:1px solid var(--line);
+    padding:3px 9px;border-radius:3px;
+  }
+
+  /* CERT + EDU */
+  .two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr;}}
+  .cert-list{list-style:none;}
+  .cert-list li{
+    display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;
+  }
+  .cert-list li:last-child{border-bottom:none;}
+  .cert-list li::before{content:"◆";color:var(--cyan-data);font-size:9px;}
+  .edu-block{border:1px solid var(--line);border-radius:6px;padding:22px;margin-bottom:14px;}
+  .edu-block h4{font-family:'Space Grotesk',sans-serif;font-size:15.5px;font-weight:600;margin-bottom:4px;}
+  .edu-block p{font-size:13px;color:var(--text-muted);}
+
+  /* FOOTER / CONTACT */
+  footer{padding:70px 0 50px;text-align:center;border-top:1px solid var(--line);}
+  footer h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,38px);margin-bottom:16px;}
+  footer p.sub{color:var(--text-muted);margin-bottom:32px;}
+  .contact-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+  .contact-chip{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    border:1px solid var(--line-strong);padding:10px 18px;border-radius:5px;
+    display:inline-flex;align-items:center;gap:8px;transition:.2s;
+  }
+  .contact-chip:hover{border-color:var(--cyan-data);color:var(--cyan-data);}
+  footer .foot-note{font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--cyan-data);outline-offset:3px;}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <div class="brand">tauseef.dev</div>
-    <div class="navlinks">
-      <a href="#experience">experience</a>
-      <a href="#skills">skills</a>
-      <a href="#certs">certs</a>
-      <a href="#contact">contact</a>
+    <div class="brand">M.TAUSEEF <span>// ERP-CONSULTANT</span></div>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
     </div>
+    <a class="nav-cta" href="mailto:vatauseef@gmail.com">Get in touch</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="console">
-      <div class="console-bar">
-        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-        <span class="console-title">query.baq — Epicor Business Activity Query</span>
-      </div>
-      <div class="console-body">
-        <div id="typed"><span class="cursor">&nbsp;</span></div>
-        <div class="result-row" id="resultRow">
-          <div class="name">Mohamed Tauseef V.A</div>
-          <div class="role">Epicor ERP Technical Consultant · ERP Systems Administrator · IT Specialist</div>
-          <p class="tagline">8+ years delivering end-to-end Epicor ERP solutions across manufacturing, trading, and services industries. ERP customization, BPM/BAQ development, SSRS/Crystal reporting, VAT compliance, and system administration across Oman, UAE, Qatar, India, and Saudi Arabia.</p>
-          <p style="color:var(--muted); font-size:13px; margin-top:10px; font-family:var(--mono);">📍 Muscat, Oman &nbsp;·&nbsp; 📞 +968 7719 7867 / +91 8072 286531 &nbsp;·&nbsp; ✉ vatauseef@gmail.com</p>
-        </div>
-      </div>
+    <div class="eyebrow">Available for new roles — Chennai, India</div>
+    <h1 class="name">Mohamed Tauseef <span class="accent">V.A.</span></h1>
+    <p class="role-line">Epicor ERP Technical Consultant delivering end-to-end BAQ, BPM, and reporting solutions across manufacturing, trading, and services — with 8+ years spanning Oman, UAE, Qatar, Saudi Arabia, and India.</p>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="num">8+</div><div class="lbl">Years in Epicor ERP</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">Countries delivered in</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Full IScala / E10 → Kinetic migrations</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">VAT regimes implemented</div></div>
     </div>
-    <div class="hero-cta">
-      <a class="btn solid" href="#contact">Get in touch</a>
-      <a class="btn" href="#experience">View experience</a>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:vatauseef@gmail.com">✉ vatauseef@gmail.com</a>
+      <a class="btn-secondary" href="tel:+918072286531">+91 80722 86531</a>
+    </div>
+
+    <div class="coverage">
+      <span class="flag-tag">OM · OMAN</span>
+      <span class="flag-tag">AE · UAE</span>
+      <span class="flag-tag">QA · QATAR</span>
+      <span class="flag-tag">SA · SAUDI ARABIA</span>
+      <span class="flag-tag">IN · INDIA</span>
     </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap">
-    <div class="eyebrow">-- <span class="kw">SELECT</span> summary <span class="kw">FROM</span> profile</div>
-    <h2 class="title">About</h2>
-    <div class="about-grid">
-      <p class="about-text">
-        Epicor ERP specialist based in Muscat, Oman, with project experience spanning Oman, UAE, Qatar, Saudi Arabia, and India.
-        Comfortable across the full Epicor stack — from BAQ and BPM customization to SSRS/Crystal reporting, DMT-driven data
-        migration, and building out functionality in Application Studio and Kinetic. Background in C# and SQL supports deeper
-        customization work, and hands-on experience with GCC VAT compliance keeps implementations audit-ready.
-      </p>
-      <div class="stat-row">
-        <div class="stat"><b>8+</b><span>years in Epicor ERP</span></div>
-        <div class="stat"><b>5</b><span>GCC countries + India</span></div>
-        <div class="stat"><b>4</b><span>industries served</span></div>
+<section id="summary">
+  <div class="wrap reveal">
+    <div class="rpt-header">
+      <span class="code">RPT-01</span>
+      <h2 class="display">Summary</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="summary-text">Results-driven Epicor ERP Technical Consultant with <strong>8+ years</strong> of hands-on experience delivering end-to-end ERP solutions across manufacturing, trading, and services industries. Proven track record in <strong>ERP customization, BPM/BAQ development, SSRS/Crystal reporting, VAT compliance</strong>, and system administration across Oman, UAE, Qatar, India, and Saudi Arabia. Adept at bridging technical complexity with real business outcomes.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="rpt-header">
+      <span class="code">RPT-02</span>
+      <h2 class="display">Experience</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Epicor ERP Technical Consultant</div>
+          <div class="job-date">JUL 2022 — JUL 2026</div>
+        </div>
+        <div class="job-org">Muscat Electronics LLC <span class="loc-tag">Muscat, Oman</span></div>
+        <ul>
+          <li>Led Epicor ERP support and customization across Finance, Supply Chain, and Sales departments.</li>
+          <li>Delivered an end-to-end migration from Epicor iScala to Epicor Kinetic.</li>
+          <li>Designed custom dashboards, BPM workflows, and BAQs to optimize reporting and business processes.</li>
+          <li>Built SSRS and Crystal Reports including Customer Ageing, Customer Outstanding, and Stock Ageing.</li>
+          <li>Delivered Oman VAT compliance through customized ERP reports.</li>
+          <li>Automated rental, commercial property, and lease billing invoices with AR integration.</li>
+          <li>Built serial-number driven inventory, service contract, and meter-reading billing workflows in Application Studio.</li>
+        </ul>
       </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Epicor ERP Technical Consultant</div>
+          <div class="job-date">SEP 2021 — JUL 2022</div>
+        </div>
+        <div class="job-org">Panamax Infotech Pvt Ltd <span class="loc-tag">India</span></div>
+        <ul>
+          <li>Provided Epicor ERP technical consulting, customization, and support for manufacturing clients.</li>
+          <li>Delivered E10 to Kinetic version migrations for Indian clients.</li>
+          <li>Built BAQ and BPM solutions to automate business workflows, plus custom SSRS report development.</li>
+          <li>Delivered GST/SGST-based Indian custom invoice reporting, and led go-live support post cloud migration.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Epicor ERP Technical Consultant</div>
+          <div class="job-date">NOV 2017 — AUG 2021</div>
+        </div>
+        <div class="job-org">Knowledge Web Consultancy DMCC <span class="loc-tag">Nagpur, India</span></div>
+        <ul>
+          <li>Delivered end-to-end Epicor ERP support including customization, dashboards, and report development.</li>
+          <li>Built C# customizations integrated with Epicor menus and Application Studio.</li>
+          <li>Developed stored procedures, BAQs, and BPM validations per client requirements.</li>
+          <li>Implemented UAE and Saudi Arabia VAT reports within Epicor ERP.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Epicor ERP Technical Consultant</div>
+          <div class="job-date">FEB 2015 — JUN 2017</div>
+        </div>
+        <div class="job-org">MHM EST <span class="loc-tag">Doha, Qatar</span></div>
+        <ul>
+          <li>Managed ERP system administration, database backups, and disaster recovery planning.</li>
+          <li>Configured and troubleshot Active Directory, servers, and storage systems.</li>
+          <li>Supported ERP data uploads via DMT for master data and opening balances.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Technical Support Engineer</div>
+          <div class="job-date">NOV 2013 — DEC 2014</div>
+        </div>
+        <div class="job-org">Hotel Emerald <span class="loc-tag">Chennai, India</span></div>
+        <ul>
+          <li>Built IT infrastructure from scratch for a 10-user environment.</li>
+          <li>Implemented ISO 27001 security policies while leading a 5-member IT team.</li>
+        </ul>
+      </div>
+
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="wrap">
-    <div class="eyebrow">-- <span class="kw">DESCRIBE</span> table skills</div>
-    <h2 class="title">Technical Schema</h2>
-    <div class="schema">
-      <div class="schema-head"><div>column</div><div>values</div></div>
-      <div class="schema-row">
-        <div class="col-name">epicor_core</div>
-        <div class="col-val">
-          <span class="pill">BAQ</span><span class="pill">BPM</span><span class="pill">Application Studio</span><span class="pill">Kinetic</span><span class="pill">DMT</span>
+  <div class="wrap reveal">
+    <div class="rpt-header">
+      <span class="code">RPT-03</span>
+      <h2 class="display">Technical Modules</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="modules">
+      <div class="module">
+        <div class="mod-id">MOD // ERP-CORE</div>
+        <h3>Epicor ERP</h3>
+        <div class="tags"><span>BAQ</span><span>BPM</span><span>Dashboards</span><span>DMT</span><span>Application Studio</span><span>Customization</span></div>
+      </div>
+      <div class="module">
+        <div class="mod-id">MOD // REPORTING</div>
+        <h3>Reporting</h3>
+        <div class="tags"><span>SSRS</span><span>Crystal Reports</span><span>Custom Report Dev</span></div>
+      </div>
+      <div class="module">
+        <div class="mod-id">MOD // DEV</div>
+        <h3>Programming</h3>
+        <div class="tags"><span>C#</span><span>SQL</span><span>Stored Procedures</span><span>Data Migration</span></div>
+      </div>
+      <div class="module">
+        <div class="mod-id">MOD // INFRA</div>
+        <h3>IT Admin</h3>
+        <div class="tags"><span>Active Directory</span><span>Windows Server</span><span>Backup & Recovery</span><span>Security Policies</span></div>
+      </div>
+      <div class="module">
+        <div class="mod-id">MOD // COMPLIANCE</div>
+        <h3>ERP Compliance</h3>
+        <div class="tags"><span>Oman VAT</span><span>UAE VAT</span><span>Saudi VAT</span></div>
+      </div>
+      <div class="module">
+        <div class="mod-id">MOD // DELIVERY</div>
+        <h3>Soft Skills</h3>
+        <div class="tags"><span>ERP Project Mgmt</span><span>End-User Training</span><span>Cross-functional Collab</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap reveal">
+    <div class="rpt-header">
+      <span class="code">RPT-04</span>
+      <h2 class="display">Credentials</h2>
+      <span class="rule"></span>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="display" style="font-size:15px;color:var(--text-muted);margin-bottom:14px;letter-spacing:0.04em;">CERTIFICATIONS &amp; TRAINING</h3>
+        <ul class="cert-list">
+          <li>Epicor ERP Tools Management</li>
+          <li>Master Data Management</li>
+          <li>CompTIA Linux+</li>
+          <li>CompTIA Cloud+</li>
+          <li>ITIL Foundation</li>
+          <li>Ethical Hacking Workshop — IIT Kharagpur</li>
+          <li>Science &amp; Technology Workshop — TNSCST</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="display" style="font-size:15px;color:var(--text-muted);margin-bottom:14px;letter-spacing:0.04em;">EDUCATION</h3>
+        <div class="edu-block">
+          <h4>B.E. Computer Science</h4>
+          <p>Anna University, Chennai — 2013</p>
+        </div>
+        <div class="edu-block">
+          <h4>Diploma in Computer Maintenance</h4>
+          <p>2014</p>
         </div>
       </div>
-      <div class="schema-row">
-        <div class="col-name">reporting</div>
-        <div class="col-val"><span class="pill">SSRS</span><span class="pill">Crystal Reports</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="col-name">development</div>
-        <div class="col-val"><span class="pill">C#</span><span class="pill">SQL</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="col-name">specialty</div>
-        <div class="col-val"><span class="pill">Data Migration</span><span class="pill">GCC VAT Compliance</span><span class="pill">Master Data Management</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="col-name">it_admin</div>
-        <div class="col-val"><span class="pill">Active Directory</span><span class="pill">Windows Server</span><span class="pill">Backup &amp; Recovery</span><span class="pill">Security Policies</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="col-name">industries</div>
-        <div class="col-val"><span class="pill">Manufacturing</span><span class="pill">Electronics</span><span class="pill">Trading</span><span class="pill">Services</span></div>
-      </div>
     </div>
   </div>
 </section>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="eyebrow">-- <span class="kw">SELECT</span> * <span class="kw">FROM</span> work_history <span class="kw">ORDER BY</span> start_date <span class="kw">DESC</span></div>
-    <h2 class="title">Experience</h2>
-
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Epicor ERP Technical Consultant</span>
-        <span class="job-date">Jul 2022 — Jul 2026</span>
-      </div>
-      <div class="job-org">Muscat Electronics LLC · Muscat, Oman</div>
-      <ul>
-        <li>Leading Epicor ERP support and customization across Finance, Supply Chain, and Sales.</li>
-        <li>Designed and deployed custom dashboards, BPM workflows, and BAQs to optimize reporting and business processes.</li>
-        <li>Developed and maintained SSRS and Crystal Reports across multiple departments.</li>
-        <li>Built Finance reports including Customer Ageing, Customer Outstanding, and Stock Ageing.</li>
-        <li>Configured user security roles and access management aligned with company policy.</li>
-        <li>Coordinated ERP upgrades, testing, and go-live support with cross-functional teams.</li>
-        <li>Delivered Oman VAT compliance solutions through customized ERP reports.</li>
-        <li>Built rental and commercial property invoicing, contract-based recurring lease billing with AR integration, serial-number-based inventory and service contract billing (FSMA), and meter-reading office automation invoices — all in Epicor Kinetic, with Application Studio customization for serial number maintenance screens.</li>
-      </ul>
+<footer id="contact">
+  <div class="wrap reveal">
+    <h2 class="display">Let's talk ERP.</h2>
+    <p class="sub">Open to Epicor ERP Consultant, Cloud Migration, and IT Manager roles.</p>
+    <div class="contact-row">
+      <a class="contact-chip" href="mailto:vatauseef@gmail.com">✉ vatauseef@gmail.com</a>
+      <a class="contact-chip" href="tel:+918072286531">☎ +91 80722 86531</a>
+      <span class="contact-chip">📍 Chennai, India</span>
     </div>
-
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Epicor ERP Technical Consultant</span>
-        <span class="job-date">Sep 2021 — Jul 2022</span>
-      </div>
-      <div class="job-org">Panamax Infotech Pvt Ltd · India</div>
-      <ul>
-        <li>Provided Epicor ERP technical consulting, customization, and support for manufacturing clients.</li>
-        <li>Delivered BAQ and BPM solutions to automate and streamline business workflows.</li>
-        <li>Built BAQ reports and standard report customizations using SSRS, plus a custom Indian GST/SGST invoice report.</li>
-        <li>Led end-user training and SSRS reporting through a cloud migration and go-live.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Epicor ERP Technical Consultant</span>
-        <span class="job-date">Nov 2017 — Aug 2021</span>
-      </div>
-      <div class="job-org">Knowledge Web Consultancy DMCC · Nagpur, India</div>
-      <ul>
-        <li>Delivered end-to-end Epicor ERP support including customization, dashboards, and report development.</li>
-        <li>Built and deployed C# customizations integrated with Epicor menus and Application Studio.</li>
-        <li>Developed stored procedures, BAQs, and BPM validations per client requirements.</li>
-        <li>Implemented UAE and Saudi Arabia VAT reports within Epicor ERP.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Epicor ERP Technical Consultant</span>
-        <span class="job-date">Feb 2015 — Jun 2017</span>
-      </div>
-      <div class="job-org">MHM EST · Doha, Qatar</div>
-      <ul>
-        <li>Managed ERP system administration, database backups, and disaster recovery planning.</li>
-        <li>Configured and troubleshot Active Directory, servers, and storage systems.</li>
-        <li>Supported ERP data uploads using DMT for master data and opening balances.</li>
-        <li>Assisted ERP project teams with service design, implementation, and testing.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-head">
-        <span class="job-title">Technical Support Engineer</span>
-        <span class="job-date">Nov 2013 — Dec 2014</span>
-      </div>
-      <div class="job-org">Hotel Emerald · Chennai, India</div>
-      <ul>
-        <li>Built IT infrastructure from scratch for a 10-user environment.</li>
-        <li>Implemented ISO 27001 security policies and led a 5-member IT team.</li>
-        <li>Managed Windows servers, Active Directory, networking, and IT security policies.</li>
-      </ul>
-    </div>
+    <div class="foot-note">© 2026 MOHAMED TAUSEEF V.A. — EPICOR ERP TECHNICAL CONSULTANT</div>
   </div>
-</section>
-
-<section id="certs">
-  <div class="wrap">
-    <div class="eyebrow">-- <span class="kw">SELECT</span> * <span class="kw">FROM</span> certifications</div>
-    <h2 class="title">Education &amp; Certifications</h2>
-    <div class="cert-grid">
-      <div class="cert-card"><div class="c-title">B.E. Computer Science</div><div class="c-sub">Anna University Chennai · 2013</div></div>
-      <div class="cert-card"><div class="c-title">Diploma in Computer Maintenance</div><div class="c-sub">2014</div></div>
-      <div class="cert-card"><div class="c-title">Epicor ERP Tools Management</div><div class="c-sub">Certification</div></div>
-      <div class="cert-card"><div class="c-title">Master Data Management</div><div class="c-sub">Certification</div></div>
-      <div class="cert-card"><div class="c-title">CompTIA Linux+</div><div class="c-sub">Certification</div></div>
-      <div class="cert-card"><div class="c-title">CompTIA Cloud+</div><div class="c-sub">Certification</div></div>
-      <div class="cert-card"><div class="c-title">ITIL Foundation</div><div class="c-sub">Certification</div></div>
-      <div class="cert-card"><div class="c-title">Ethical Hacking Workshop</div><div class="c-sub">IIT Kharagpur</div></div>
-      <div class="cert-card"><div class="c-title">Science &amp; Technology Workshop</div><div class="c-sub">TNSCST</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="eyebrow">-- <span class="kw">INSERT INTO</span> conversation <span class="kw">VALUES</span> (you, me)</div>
-    <h2 class="title">Get in Touch</h2>
-    <div class="contact-card">
-      <div>
-        <div class="job-title" style="margin-bottom:4px;">Open to Epicor ERP / ERP Systems Administration / IT Specialist roles</div>
-        <div style="color:var(--muted); font-size:13px;">Based in Muscat, Oman — open to opportunities across the GCC</div>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:vatauseef@gmail.com">✉ vatauseef@gmail.com</a>
-        <a href="tel:+96877197867">☎ +968 7719 7867</a>
-        <a href="tel:+918072286531">☎ +91 8072 286531</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  &copy; <span id="year"></span> Mohamed Tauseef Vellore Ahmed — built with SQL syntax, not just SQL skills.
 </footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  const query = `SELECT name, role, summary
-FROM   consultants
-WHERE  region = 'GCC'
-  AND  specialty = 'Epicor ERP';`;
-
-  const typedEl = document.getElementById('typed');
-  const resultRow = document.getElementById('resultRow');
-  let i = 0;
-
-  function typeChar(){
-    if(i <= query.length){
-      typedEl.innerHTML = query.slice(0, i).replace(/(SELECT|FROM|WHERE|AND)/g, '<span class="kw">$1</span>') + '<span class="cursor">&nbsp;</span>';
-      i++;
-      setTimeout(typeChar, 22);
-    } else {
-      setTimeout(() => resultRow.classList.add('show'), 300);
-    }
-  }
-  typeChar();
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  els.forEach(el=>io.observe(el));
 </script>
 
 </body>
